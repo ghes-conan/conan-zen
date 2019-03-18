@@ -8,6 +8,8 @@ class ZenConan(ConanFile):
     generators = "cmake"
     license = "vatic"
     description = "Fast infrastructure lib of Vatic"
+    requires = "yaml-cpp/0.6.2@bincrafters/stable"
+
     build_requires = "boost_hana/1.69.0@bincrafters/stable", "boost_program_options/1.69.0@bincrafters/stable", "boost_filesystem/1.69.0@bincrafters/stable", "boost_lexical_cast/1.69.0@bincrafters/stable", "boost_interprocess/1.69.0@bincrafters/stable", "boost_process/1.69.0@bincrafters/stable", "boost_endian/1.69.0@bincrafters/stable", "boost_circular_buffer/1.69.0@bincrafters/stable", "yaml-cpp/0.6.2@bincrafters/stable", "gtest/1.8.1@bincrafters/stable", "fmt/5.3.0@bincrafters/stable", "abseil/20180600@bincrafters/stable"
 
     def source(self):
@@ -21,11 +23,26 @@ class ZenConan(ConanFile):
 
     def build(self):
         cmake = self._configure_cmake()
-        cmake.build()
+        cmake.build(target='zclient')
 
     def package(self):
         cmake = self._configure_cmake()
         cmake.install()
 
     def package_info(self):
-        self.cpp_info.libs = tools.collect_libs(self)
+        # add start-group, end-group so that linker doesn't have to care about
+        # the ordering in which we are linking our archives
+        self.cpp_info.libs = ['-Wl,--start-group']
+        libs = tools.collect_libs(self)
+        libs.remove('zclient')
+
+        # zclient needs to be linked against whole archive
+        self.cpp_info.libs.extend(['-Wl,--whole-archive'])
+        self.cpp_info.libs.extend(['zclient'])
+        self.cpp_info.libs.extend(['-Wl,--no-whole-archive'])
+        self.cpp_info.libs.extend(libs)
+
+        self.cpp_info.libs.extend(['-Wl,--end-group'])
+
+        # add other libs that we depend on
+        self.cpp_info.libs.append('pcap')
