@@ -14,7 +14,6 @@ class ZenConan(ConanFile):
 
     def source(self):
         self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
-        self.run("cd zen && git checkout install")
 
     def _configure_cmake(self):
         cmake = CMake(self)
