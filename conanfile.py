@@ -66,3 +66,5 @@ class ZenConan(ConanFile):
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
+        self.cpp_info.libs.append("pthread")
+        self.cpp_info.libs.append("rt")
