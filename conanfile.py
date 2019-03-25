@@ -3,7 +3,7 @@ from conans import ConanFile, CMake, tools
 
 class ZenConan(ConanFile):
     name = "zen"
-    version = "0.1.0"
+    version = "0.2.0"
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
@@ -24,6 +24,7 @@ class ZenConan(ConanFile):
         "gtest/1.8.1@bincrafters/stable",
         "fmt/5.3.0@bincrafters/stable",
         "abseil/20180600@bincrafters/stable",
+        "range-v3/0.4.0@ericniebler/stable"
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": False}
