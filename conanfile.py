@@ -3,7 +3,7 @@ from conans import ConanFile, CMake, tools
 
 class ZenConan(ConanFile):
     name = "zen"
-    version = "0.2.1"
+    version = "0.3.0"
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
