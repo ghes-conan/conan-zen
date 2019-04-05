@@ -10,7 +10,10 @@ class ZenConan(ConanFile):
     generators = "cmake"
     license = "vatic"
     description = "Fast infrastructure lib of Vatic"
-    requires = "yaml-cpp/0.6.2@bincrafters/stable"
+    requires = (
+        "yaml-cpp/0.6.2@bincrafters/stable",
+        "abseil/20180600@bincrafters/stable",
+    )
     build_requires = (
         "boost_hana/1.69.0@bincrafters/stable",
         "boost_program_options/1.69.0@bincrafters/stable",
@@ -24,7 +27,7 @@ class ZenConan(ConanFile):
         "gtest/1.8.1@bincrafters/stable",
         "fmt/5.3.0@bincrafters/stable",
         "abseil/20180600@bincrafters/stable",
-        "range-v3/0.4.0@ericniebler/stable"
+        "range-v3/0.4.0@ericniebler/stable",
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": False}
