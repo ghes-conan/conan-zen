@@ -54,19 +54,11 @@ class ZenConan(ConanFile):
         cmake.install()
 
     def package_info(self):
-        # add start-group, end-group so that linker doesn't have to care about
-        # the ordering in which we are linking our archives
-        self.cpp_info.libs = ["-Wl,--start-group"]
-        libs = tools.collect_libs(self)
-        libs.remove("zclient")
-
-        # zclient needs to be linked against whole archive
+        # hard code the ordering
         self.cpp_info.libs.extend(["-Wl,--whole-archive"])
         self.cpp_info.libs.extend(["zclient"])
         self.cpp_info.libs.extend(["-Wl,--no-whole-archive"])
-        self.cpp_info.libs.extend(libs)
-
-        self.cpp_info.libs.extend(["-Wl,--end-group"])
+        self.cpp_info.libs.extend(['mktaccess', 'net', 'fdk', 'base', 'utils'])
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
