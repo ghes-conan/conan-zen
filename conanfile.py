@@ -3,7 +3,7 @@ from conans import ConanFile, CMake, tools
 
 class ZenConan(ConanFile):
     name = "zen"
-    version = "0.5.1"
+    version = "0.6.0"
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
@@ -35,6 +35,7 @@ class ZenConan(ConanFile):
     def source(self):
         self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
         self.run("cd zen && git checkout v{}".format(self.version))
+        #self.run("cd zen && git checkout master")
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
