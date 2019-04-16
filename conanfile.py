@@ -3,7 +3,7 @@ from conans import ConanFile, CMake, tools
 
 class ZenConan(ConanFile):
     name = "zen"
-    version = "0.5.0"
+    version = "0.5.1"
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
@@ -62,5 +62,6 @@ class ZenConan(ConanFile):
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
+        self.cpp_info.libs.append("z")
         self.cpp_info.libs.append("pthread")
         self.cpp_info.libs.append("rt")
