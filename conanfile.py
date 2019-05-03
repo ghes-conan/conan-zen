@@ -3,7 +3,7 @@ from conans import ConanFile, CMake
 
 class ZenConan(ConanFile):
     name = "zen"
-    version = "0.8.1"
+    version = "0.8.2"
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
@@ -36,11 +36,12 @@ class ZenConan(ConanFile):
     def source(self):
         self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
         self.run("cd zen && git checkout v{}".format(self.version))
-        # self.run("cd zen && git checkout master")
+        # self.run("cd zen && git checkout --track origin/apps")
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
         cmake = CMake(self)
+        cmake.definitions["ZEN_CONAN_RELEASE"] = True
         if self.options["fPIC"]:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
@@ -49,24 +50,7 @@ class ZenConan(ConanFile):
 
     def build(self):
         cmake = self._configure_cmake()
-        targets = (
-            "utils",
-            "base",
-            "fdk",
-            "mktaccess",
-            "zclient",
-            "cme_vgateserver",
-            "zen-cme-top-price-service",
-            "zen-md-book",
-            "zen-top-price",
-            "zen-oe-watcher",
-            "zen-mdp3-printer",
-            "zen-order-sender",
-            "zfeedserver",
-            "zen-product-viewer",
-        )
-        for target in targets:
-            cmake.build(target=target)
+        cmake.build(target='zclient')
 
     def package(self):
         cmake = self._configure_cmake()
