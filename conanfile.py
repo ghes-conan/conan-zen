@@ -30,6 +30,7 @@ class ZenConan(ConanFile):
         "abseil/20180600@bincrafters/stable",
         "range-v3/0.4.0@ericniebler/stable",
         "jsonformoderncpp/3.6.1@vthiery/stable",
+        "OpenSSL/1.1.1@conan/stable"
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": False}
