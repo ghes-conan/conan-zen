@@ -1,3 +1,0 @@
-/home/anthony/workspace/conan-zen/test_package/build/057f93b10359eb5ed29e14121848fdc66b7e12da/CMakeFiles/rebuild_cache.dir
-/home/anthony/workspace/conan-zen/test_package/build/057f93b10359eb5ed29e14121848fdc66b7e12da/CMakeFiles/trader.dir
-/home/anthony/workspace/conan-zen/test_package/build/057f93b10359eb5ed29e14121848fdc66b7e12da/CMakeFiles/edit_cache.dir
