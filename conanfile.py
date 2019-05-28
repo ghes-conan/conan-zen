@@ -37,10 +37,9 @@ class ZenConan(ConanFile):
     default_options = {"fPIC": False}
 
     def source(self):
-        #self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
-        self.run("cp -R /home/anthony/workspace/zen zen")
-        #self.run("cd zen && git checkout cmake")
-        #self.run("cd zen && git checkout v{}".format(self.version))
+        self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
+        #self.run("cp -R /home/anthony/workspace/zen zen")
+        self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self, install=False):
