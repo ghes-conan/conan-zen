@@ -44,7 +44,6 @@ class ZenConan(ConanFile):
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self, install=False):
         cmake = CMake(self)
-        cmake.definitions["ZEN_CONAN_RELEASE"] = True
         if install:
             cmake.definitions["ZEN_LITE_RELEASE"] = True
         if self.options["fPIC"]:
