@@ -1,0 +1,48 @@
+[settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.libcxx=libstdc++11
+    compiler.version=9.1
+    os=Linux
+
+[requires]
+    zen/0.12.0
+
+[options]
+
+
+[full_settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.libcxx=libstdc++11
+    compiler.version=9.1
+    os=Linux
+
+[full_requires]
+    abseil/20190523@vatic/stable:bde499e7c6757a7b9ec1d811067f6fd3dbc44fd8
+    protobuf/3.6.1@bincrafters/stable:b89ed4bc63dd5b8dfc5cdf687fc0b2b0695cd747
+    vaticapis/1.0.0@vatic/testing:beeafc5c611d436611c7f0a01a244ab2bc9f5b40
+    yaml-cpp/0.6.2@bincrafters/stable:b89ed4bc63dd5b8dfc5cdf687fc0b2b0695cd747
+    zen/0.12.0@vatic/testing:7350c2507d1de8f2e7e23065311b4d1ab69d8238
+    zlib/1.2.11@conan/stable:ab058dce244450d2a25bee3d3ae8017c4b8fa162
+
+[full_options]
+    protobuf:fPIC=True
+    protobuf:lite=False
+    protobuf:shared=False
+    protobuf:with_zlib=False
+    yaml-cpp:fPIC=True
+    yaml-cpp:shared=False
+    zen:fPIC=False
+    zlib:fPIC=True
+    zlib:minizip=False
+    zlib:shared=False
+
+[recipe_hash]
+
+
+[env]
+    CC=/opt/vatic/bin/gcc
+    CXX=/opt/vatic/bin/g++
