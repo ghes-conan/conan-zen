@@ -133,17 +133,17 @@ struct MyListener : public zen::Listener {
   void onMD(const zen::MDLevelDelFromMsg&) override {}
   // Implement this function and check for MDMatchEventMsg & 128 == 1 to check
   // if the event has completed
-  void onMD(const zen::MDMatchEventMsg&) {}
+  void onMD(const zen::MDMatchEventMsg&) override {}
   // Implement this function if you care about getting the snapshot of the
   // level book
-  void onMD(const zen::MDSnapshotLevelAddMsg&) {}
+  void onMD(const zen::MDSnapshotLevelAddMsg&) override {}
   // Implement this function if you want to be notified when the channel exits
   // snapshot
-  void onMD(const zen::MDChannelSync&) {}
+  void onMD(const zen::MDChannelSync&) override {}
   // Return 'true' if you want to enter snapshot recovery mode.
-  bool onMD(const zen::MDChannelGap& gap) { return false; }
+  bool onMD(const zen::MDChannelGap& gap) override { return false; }
   // Return 'true' if you want to enter the snapshot recovery mode.
-  bool onBookError(zen::ZenProductID, zen::LevelBookErrorReason) {
+  bool onBookError(zen::ZenProductID, zen::LevelBookErrorReason) override {
     return false;
     // throw std::runtime_error("BookError!!!");
   }
