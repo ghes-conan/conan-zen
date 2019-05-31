@@ -11,34 +11,24 @@ class ZenConan(ConanFile):
     license = "vatic"
     description = "Fast infrastructure lib of Vatic"
     requires = (
-        "yaml-cpp/0.6.2@bincrafters/stable",
         "abseil/20190523@vatic/stable",
-        "vaticapis/1.0.0@vatic/testing",
-        "zlib/1.2.11@conan/stable"
-    )
-    build_requires = (
-        "boost_hana/1.69.0@bincrafters/stable",
-        "boost_program_options/1.69.0@bincrafters/stable",
-        "boost_filesystem/1.69.0@bincrafters/stable",
-        "boost_lexical_cast/1.69.0@bincrafters/stable",
-        "boost_interprocess/1.69.0@bincrafters/stable",
-        "boost_process/1.69.0@bincrafters/stable",
-        "boost_endian/1.69.0@bincrafters/stable",
-        "boost_circular_buffer/1.69.0@bincrafters/stable",
-        "cmake_findboost_modular/1.69.0@bincrafters/stable",
-        "gtest/1.8.1@bincrafters/stable",
+        "boost/1.69.0@vatic/stable",
         "fmt/5.3.0@bincrafters/stable",
-        "range-v3/0.4.0@ericniebler/stable",
         "jsonformoderncpp/3.6.1@vthiery/stable",
         "OpenSSL/1.1.1@vatic/stable",
-        "zlib/1.2.11@conan/stable"
+        "range-v3/0.4.0@ericniebler/stable",
+        "vaticapis/2.0.0@vatic/testing",
+        "yaml-cpp/0.6.2@bincrafters/stable",
+        "zlib/1.2.11@conan/stable",
+    )
+    build_requires = (
+        "gtest/1.8.1@bincrafters/stable",
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": False}
 
     def source(self):
         self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
-        #self.run("cp -R /home/anthony/workspace/zen zen")
         self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
