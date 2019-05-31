@@ -32,10 +32,9 @@ class ZenConan(ConanFile):
         self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
-    def _configure_cmake(self, install=False):
+    def _configure_cmake(self):
         cmake = CMake(self)
-        if install:
-            cmake.definitions["ZEN_LITE_RELEASE"] = True
+        cmake.definitions["ZEN_LITE_RELEASE"] = True
         if self.options["fPIC"]:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
@@ -47,7 +46,7 @@ class ZenConan(ConanFile):
         cmake.build(target='zclient')
 
     def package(self):
-        cmake = self._configure_cmake(install=True)
+        cmake = self._configure_cmake()
         cmake.install()
 
     def package_info(self):
