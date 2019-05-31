@@ -28,7 +28,7 @@ class ZenConan(ConanFile):
     default_options = {"fPIC": False}
 
     def source(self):
-        self.run("git clone git@github.vaticlabs.net:vatic/zen.git")
+        self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
         self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
