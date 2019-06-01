@@ -1,15 +1,17 @@
 from conans import ConanFile, CMake
+import zen_meta
 
 
 class ZenConan(ConanFile):
-    name = "zen"
-    version = "0.13.0"
+    name = zen_meta.name
+    version = zen_meta.version
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
     generators = ("cmake", "cmake_paths")
     license = "vatic"
     description = "Fast infrastructure lib of Vatic"
+    exports = ["zen_meta.py"]
     requires = (
         "abseil/20190523@vatic/stable",
         "boost/1.69.0@vatic/stable",
