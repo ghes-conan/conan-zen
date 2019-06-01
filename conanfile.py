@@ -49,6 +49,10 @@ class ZenConan(ConanFile):
         cmake = self._configure_cmake()
         cmake.install()
 
+    # https://github.com/conan-io/conan/issues/3792
+    def package_id(self):
+        self.info.requires.remove("vaticapis")
+
     def package_info(self):
         # hard code the ordering
         self.cpp_info.libs.extend(["-Wl,--whole-archive"])
