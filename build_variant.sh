@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -e
+set -u
+
+image=${ZBUILD_IMAGE:-gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest}
+
+zbuild="zbuild --image ${image}"
+
+name=$(python -c "import zen_meta; print(zen_meta.name)")
+version=$(python -c "import zen_meta; print(zen_meta.version)")
+
+user="vatic"
+channel="testing"
+
+package="${name}/${version}@${user}/${channel}"
+
+echo "Going to build and upload ${package}"
+
+profile=$1
+build_type=$2
+build_only=$3
+
+${zbuild} "conan user -c"
+${zbuild} "conan user -r=conan-vatic -p vatic devtools"
+${zbuild} "rm -rf ~/.conan/data/zen"
+${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
+${zbuild} "conan search ${package}"
+${zbuild} "if [ ${build_only} == 1 ]; then :; conan upload --force -r=conan-vatic --all ${package}; fi"

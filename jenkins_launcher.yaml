@@ -1,0 +1,5 @@
+spec:
+  containers:
+  - name: jnlp
+    image: gcr.io/dmz-vaticlabs-com/jenkins/jnlp-slave
+    alwaysPullImage: true

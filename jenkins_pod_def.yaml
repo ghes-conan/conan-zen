@@ -1,0 +1,23 @@
+spec:
+  nodeSelector:
+    app: jenkins
+    role: worker
+  tolerations:
+  - effect: NoExecute
+    key: role
+    operator: Equal
+    value: worker
+  containers:
+  - name: jnlp
+    image: gcr.io/dmz-vaticlabs-com/jenkins/jnlp-slave
+    alwaysPullImage: true
+  - name: docker
+    image: gcr.io/dmz-vaticlabs-com/jenkins/conan-builder-zen:7-latest
+    tty: true
+    workingDir: '/home/jenkins'
+    privileged: true
+    alwaysPullImage: true
+    resources:
+      requests:
+        memory: 4Gi
+        cpu: 15.0
