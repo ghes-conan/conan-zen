@@ -3,7 +3,9 @@
 set -e
 set -u
 
-zbuild="zbuild --image gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest"
+image=${ZBUILD_IMAGE:gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest}
+
+zbuild="zbuild --image ${image}"
 
 name=$(python -c "import zen_meta; print(zen_meta.name)")
 version=$(python -c "import zen_meta; print(zen_meta.version)")
