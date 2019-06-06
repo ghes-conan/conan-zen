@@ -141,12 +141,14 @@ struct MyListener : public zen::Listener {
   // snapshot
   void onMD(const zen::MDChannelSync&) override {}
   // Return 'true' if you want to enter snapshot recovery mode.
-  bool onMD(const zen::MDChannelGap& gap) override { return false; }
+  bool onMD(const zen::MDChannelGap&) override { return false; }
   // Return 'true' if you want to enter the snapshot recovery mode.
   bool onBookError(zen::ZenProductID, zen::LevelBookErrorReason) override {
     return false;
     // throw std::runtime_error("BookError!!!");
   }
+
+  void onMcastMessage(const zen::McastMessage&) override {  }
 
  private:
   const zen::ProductRepository& product_repo_;
