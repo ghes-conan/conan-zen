@@ -64,8 +64,9 @@ class ZenConan(ConanFile):
         self.cpp_info.libs.extend(["mktaccess", "zstream", "net", "fdk", "base", "utils"])
 
         # add other libs that we depend on
-
         self.cpp_info.libs.append("pcap")
         self.cpp_info.libs.append("z")
         self.cpp_info.libs.append("pthread")
+        self.cpp_info.libs.append("cgroup")
+        self.cpp_info.libs.append("atomic")
         self.cpp_info.libs.append("rt")
