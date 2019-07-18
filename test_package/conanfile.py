@@ -15,4 +15,4 @@ class ZenTestConan(ConanFile):
         cmake.build()
 
     def test(self):
-        self.run("ZEN_PRODUCT_CFG=product_cfg.yaml ZFEED_CFG=config_sim.yaml {}".format(os.path.join("bin", "trader")), run_environment=True)
+        self.run("ZEN_PRODUCT_CFG=product_cfg.yaml {}".format(os.path.join("bin", "trader")), run_environment=True)

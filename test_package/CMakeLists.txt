@@ -21,5 +21,5 @@ target_link_libraries(trader PRIVATE CONAN_PKG::zen)
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/product_cfg.yaml
        DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/config_sim.yaml
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/streams_sim.yaml
        DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
