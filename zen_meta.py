@@ -1,2 +1,2 @@
 name = "zen"
-version = "0.21.0"
+version = "1.0.0"
