@@ -8,19 +8,18 @@
 namespace sc = std::chrono;
 
 struct MySimulator : zen::Simulator {
-  virtual void handle(const zen::ControlMessage&) {}
   // Simplified version of what a Simulator may do
-  virtual void handle(const zen::OEAction& msg) {
+  void handle(const zen::OEAction& msg) override {
     using namespace std::chrono_literals;
     auto ack_time = zen::Clock::now() + 10us;
     timer_->setAt(ack_time, [this, ack_time] { processOutbound(ack_time); });
     outbound_actions_.push(msg);
   }
-  virtual void handle(const zen::MDTransaction& txn) {
-    (void)txn;
-    std::cout << "Received a txn: " << txn.ts << '\n';
+  void onMDTransaction(const zen::MDTransaction& txn) override {
+    std::cout << "Received a txn: " << txn.transactTime() << '\n';
   }
-  virtual std::queue<zen::OEUpdate>& oeUpdates() { return oe_updates_; }
+  std::queue<zen::OEUpdate>& oeUpdates() override { return oe_updates_; }
+
   void processOutbound(zen::Clock::time_point tp) {
     auto ack_time_epoch = tp.time_since_epoch().count();
     zen::OEUpdate oe_update;
@@ -30,7 +29,7 @@ struct MySimulator : zen::Simulator {
       auto& msg = outbound_actions_.front();
       if (msg.timestamp > ack_time_epoch) break;
       oe_update.client_id = msg.client_id;
-      oe_update.zen_order_id = msg.zen_order_id;
+      oe_update.zen_order_id = msg.order_id;
       auto& sack = *reinterpret_cast<zen::ServerAck*>(oe_update.body);
       sack.sent_timestamp = ack_time_epoch;
       oe_updates_.push(oe_update);
@@ -38,16 +37,19 @@ struct MySimulator : zen::Simulator {
     }
   }
 
+  zen::Timer* timer_;
   std::queue<zen::OEAction> outbound_actions_;
-  zen::ClientOrderID cl_ord_id_ = 0;
   std::queue<zen::OEUpdate> oe_updates_;
 };
 
-struct MyListener : public zen::Listener {
+struct MyListener : public zen::MDListener,
+                    public zen::OEListener,
+                    public zen::McastListener {
   MyListener(const zen::ProductRepository& product_repo)
       : product_repo_(product_repo) {}
 
-  void setClient(zen::Client* client) { client_ = client; }
+  /*void setContext(zen::Context* context) { context_ = context; }
+  void setExecutor(zen::Executor* executor) { executor_ = executor; }*/
 
   void onConnected() override {}
   void onConnectReject(zen::ConnectRejectReason reason) override {
@@ -81,6 +83,18 @@ struct MyListener : public zen::Listener {
     handleOE(order, msg);
   }
 
+  void onServerNewOrderReceipt(zen::Order* order,
+                               const zen::ServerNewOrderReceipt& msg) override {
+    handleOE(order, msg);
+  }
+  void onServerCancelOrderReceipt(
+      zen::Order* order, const zen::ServerCancelOrderReceipt& msg) override {
+    handleOE(order, msg);
+  }
+
+  void onStrategyPause(zen::StrategyPauseReason) override {}
+  void onStrategyResume(zen::StrategyResumeReason) override {}
+
   template <typename MsgT>
   void handleOE(zen::Order* order, const MsgT& msg) {
     std::cout << "order update: " << order->zen_order_id
@@ -92,7 +106,7 @@ struct MyListener : public zen::Listener {
   void onMD(const zen::MDPacketEnd&) override {}
   void onMD(const zen::MDLevelExecuteMsg& msg) override {
     const zen::LevelBookShelf& book_shelf =
-        client_->bookManager().get(msg.zen_product_id);
+        context_->bookManager().get(msg.zen_product_id);
     const auto& product = product_repo_.getProductByID(msg.zen_product_id);
 
     std::cout << product.ticker << std::endl;
@@ -125,7 +139,7 @@ struct MyListener : public zen::Listener {
   void onMD(const zen::MDLevelAddMsg& msg) override {
     zen::NewOrder order{zen::ZenPrice{1234},   msg.zen_product_id, 10, msg.side,
                         zen::OrderType::Limit, zen::TIF::DAY};
-    client_->sendNew(order);
+    executor_->sendNew(order);
   }
   void onMD(const zen::MDLevelModMsg&) override {}
   void onMD(const zen::MDLevelDelMsg&) override {}
@@ -148,29 +162,37 @@ struct MyListener : public zen::Listener {
     // throw std::runtime_error("BookError!!!");
   }
 
-  void onMcastMessage(const zen::McastMessage&) override {  }
+  void onMcastMessage(const zen::McastMessage&) override {}
 
- private:
   const zen::ProductRepository& product_repo_;
-  zen::Client* client_ = nullptr;
+  zen::Context* context_ = nullptr;
+  zen::Executor* executor_ = nullptr;
 };
 
 struct MyTrader {
-  MyTrader() : listener_(product_repo) {
-    std::vector<zen::ExchangeProduct> products;
-    products.emplace_back(
-        zen::ExchangeProduct{zen::Exchange::CME, 18720, true});
-    client_ =
-        zen::makeClient(zen::ZenStrategyID(0), "SimClient", &listener_, product_repo, products);
-    listener_.setClient(client_.get());
+  MyTrader()
+      : context_(zen::make_context(zen::ContextType::ArchiveSim)),
+        product_repo_(context_->productRepo()),
+        listener_(product_repo_) {
+    int vatic_strategy_id = 42;
+    int vatic_executor_id = 421;
+
+    std::vector<zen::ZenProductID> product_ids;
+    product_ids.push_back(0);
+
+    auto& executor = context_->makeExecutor(
+        vatic_strategy_id, vatic_executor_id, product_ids, &listener_);
+
+    listener_.executor_ = &executor;
+    listener_.context_ = context_.get();
   }
 
-  zen::PollResult poll() { return client_->poll(); }
+  zen::PollResult pollOnce() { return context_->pollOnce(); }
 
-  zen::Client* client() { return client_.get(); }
+  zen::Context* context() { return context_.get(); }
 
  private:
-  zen::ProductRepository product_repo;
+  std::unique_ptr<zen::Context> context_;
+  const zen::ProductRepository& product_repo_;
   MyListener listener_;
-  std::unique_ptr<zen::Client> client_;
 };

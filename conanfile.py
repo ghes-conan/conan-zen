@@ -19,7 +19,7 @@ class ZenConan(ConanFile):
         "jsonformoderncpp/3.6.1@vthiery/stable",
         "OpenSSL/1.1.1@vatic/stable",
         "range-v3/0.4.0@ericniebler/stable",
-        "vaticapis/10.0.0@vatic/testing",
+        "vaticapis/13.0.0@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
         "google_cloud_cpp/0.8.1@vatic/stable",
@@ -47,7 +47,7 @@ class ZenConan(ConanFile):
 
     def build(self):
         cmake = self._configure_cmake()
-        cmake.build(target='zclient')
+        cmake.build(target='mktaccess')
 
     def package(self):
         cmake = self._configure_cmake()
@@ -58,10 +58,6 @@ class ZenConan(ConanFile):
         self.info.requires.remove("vaticapis")
 
     def package_info(self):
-        # hard code the ordering
-        self.cpp_info.libs.extend(["-Wl,--whole-archive"])
-        self.cpp_info.libs.extend(["zclient"])
-        self.cpp_info.libs.extend(["-Wl,--no-whole-archive"])
         self.cpp_info.libs.extend(["mktaccess", "zstream", "net", "fdk", "base", "utils"])
 
         # add other libs that we depend on
