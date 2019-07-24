@@ -187,8 +187,6 @@ struct MyTrader {
     listener_.context_ = context_.get();
   }
 
-  zen::PollResult pollOnce() { return context_->pollOnce(); }
-
   zen::Context* context() { return context_.get(); }
 
  private:
