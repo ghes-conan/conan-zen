@@ -38,7 +38,7 @@ class ZenConan(ConanFile):
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
         cmake = CMake(self)
-        cmake.definitions["ZEN_LITE_RELEASE"] = True
+        cmake.definitions["ZEN_CONAN_RELEASE"] = 1
         if self.options["fPIC"]:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
@@ -47,7 +47,7 @@ class ZenConan(ConanFile):
 
     def build(self):
         cmake = self._configure_cmake()
-        cmake.build(target='mktaccess')
+        cmake.build(target="mktaccess")
 
     def package(self):
         cmake = self._configure_cmake()
