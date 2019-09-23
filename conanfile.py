@@ -19,7 +19,7 @@ class ZenConan(ConanFile):
         "jsonformoderncpp/3.6.1@vthiery/stable",
         "OpenSSL/1.1.1@vatic/stable",
         "range-v3/0.4.0@ericniebler/stable",
-        "vaticapis/13.0.0@vatic/testing",
+        "vaticapis/20.1.0@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
         "google_cloud_cpp/0.8.1@vatic/stable",
