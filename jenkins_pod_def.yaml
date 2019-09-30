@@ -14,7 +14,7 @@ spec:
   - name: docker
     image: gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest
     tty: true
-    workingDir: '/home/jenkins'
+    workingDir: '/home/jenkins/agent'
     privileged: true
     alwaysPullImage: true
     resources:
