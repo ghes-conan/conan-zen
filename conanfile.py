@@ -22,7 +22,7 @@ class ZenConan(ConanFile):
         "vaticapis/20.6.1@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
-        "google_cloud_cpp/0.8.1@vatic/stable",
+        "google_cloud_cpp/0.14.0@vatic/stable",
         "sole/1.1.0@vatic/stable"
     )
     build_requires = (
