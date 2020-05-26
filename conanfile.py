@@ -22,17 +22,20 @@ class ZenConan(ConanFile):
         "vaticapis/25.4.0@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
-        "google_cloud_cpp/0.14.0@vatic/stable",
+        "google_cloud_cpp/0.21.0@vatic/stable",
         "sole/1.1.0@vatic/stable",
         "ms-gsl/3.0.0@vatic/testing",
-        "google_benchmark/1.4.1@vatic/testing"
-
+        "google_benchmark/1.4.1@vatic/testing",
+        "libpqxx/6.4.5@bincrafters/stable",
     )
     build_requires = (
         "gtest/1.8.1@bincrafters/stable",
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": False}
+
+    def configure(self):
+        self.options["vaticapis"].proto = "3.9.1"
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
@@ -48,6 +51,9 @@ class ZenConan(ConanFile):
         cmake.configure(source_folder="zen")
         return cmake
 
+    def requirements(self):
+        self.requires.add("vaticapis/25.4.0@vatic/testing")
+
     def build(self):
         cmake = self._configure_cmake()
         cmake.build(target="mktaccess")
@@ -61,7 +67,7 @@ class ZenConan(ConanFile):
         self.info.requires.remove("vaticapis")
 
     def package_info(self):
-        self.cpp_info.libs.extend(["mktaccess", "zstream", "net", "fdk", "base", "utils"])
+        self.cpp_info.libs.extend(["mktaccess", "zcap", "zstream", "net", "fdk", "base", "utils"])
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
