@@ -67,7 +67,7 @@ class ZenConan(ConanFile):
         self.info.requires.remove("vaticapis")
 
     def package_info(self):
-        self.cpp_info.libs.extend(["mktaccess", "zcap", "zstream", "net", "fdk", "base", "utils"])
+        self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream"])
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
