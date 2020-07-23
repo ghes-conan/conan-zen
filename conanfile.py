@@ -19,7 +19,7 @@ class ZenConan(ConanFile):
         "jsonformoderncpp/3.6.1@vthiery/stable",
         "OpenSSL/1.1.1@vatic/stable",
         "range-v3/0.4.0@ericniebler/stable",
-        "vaticapis/25.4.0@vatic/testing",
+        "vaticapis/25.15.0@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
         "google_cloud_cpp/0.21.0@vatic/stable",
@@ -52,7 +52,7 @@ class ZenConan(ConanFile):
         return cmake
 
     def requirements(self):
-        self.requires.add("vaticapis/25.4.0@vatic/testing")
+        self.requires.add("vaticapis/25.15.0@vatic/testing")
 
     def build(self):
         cmake = self._configure_cmake()
