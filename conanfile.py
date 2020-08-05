@@ -13,7 +13,7 @@ class ZenConan(ConanFile):
     description = "Fast infrastructure lib of Vatic"
     exports = ["zen_meta.py"]
     requires = (
-        "abseil/20190523@vatic/stable",
+        "abseil/1.0.0@vatic/stable",
         "boost/1.69.0@vatic/stable",
         "fmt/5.3.0@bincrafters/stable",
         "jsonformoderncpp/3.6.1@vthiery/stable",
@@ -22,7 +22,7 @@ class ZenConan(ConanFile):
         "vaticapis/25.15.0@vatic/testing",
         "yaml-cpp/0.6.2@bincrafters/stable",
         "zlib/1.2.11@conan/stable",
-        "google_cloud_cpp/0.21.0@vatic/stable",
+        "google_cloud_cpp/0.21.1@vatic/stable",
         "sole/1.1.0@vatic/stable",
         "ms-gsl/3.0.0@vatic/testing",
         "google_benchmark/1.4.1@vatic/testing",
