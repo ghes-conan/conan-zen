@@ -27,7 +27,9 @@ class ZenConan(ConanFile):
         "ms-gsl/3.0.0@vatic/testing",
         "google_benchmark/1.4.1@vatic/testing",
         "libpqxx/6.4.5@bincrafters/stable",
-        "verilator/4.022@vatic/stable"
+        "verilator/4.022@vatic/stable",
+        "Papi/5.7.0@vatic/stable",
+        "parallel-hashmap/1.32"
     )
     build_requires = (
         "gtest/1.8.1@bincrafters/stable",
