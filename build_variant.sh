@@ -22,7 +22,7 @@ build_type=$2
 build_only=$3
 
 # these are required to build position independent archives in zen
-deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp abseil vaticapis)
+deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp vaticapis)
 options=""
 for d in ${deps[@]}; do
   options+=" -o "
