@@ -22,7 +22,7 @@ build_type=$2
 build_only=$3
 
 # these are required to build position independent archives in zen
-deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp abseil vaticapis)
+deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp vaticapis)
 options=""
 for d in ${deps[@]}; do
   options+=" -o "
@@ -32,8 +32,9 @@ done
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
 ${zbuild} "rm -rf ~/.conan/data/zen"
-${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
-${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package} ${options}"
+# ${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
+# ${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package} ${options}"
+${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build ${package} ${options}"
 ${zbuild} "conan search ${package}"
 echo "build_only=${build_only}"
 ${zbuild} "if [ ${build_only} == 1 ]; then :; else conan upload --force -r=conan-vatic --all ${package}; fi"

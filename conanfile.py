@@ -13,7 +13,6 @@ class ZenConan(ConanFile):
     description = "Fast infrastructure lib of Vatic"
     exports = ["zen_meta.py"]
     requires = (
-        "abseil/1.0.0@vatic/stable",
         "boost/1.69.0@vatic/stable",
         "fmt/5.3.0@bincrafters/stable",
         "jsonformoderncpp/3.6.1@vthiery/stable",
@@ -27,7 +26,9 @@ class ZenConan(ConanFile):
         "ms-gsl/3.0.0@vatic/testing",
         "google_benchmark/1.4.1@vatic/testing",
         "libpqxx/6.4.5@bincrafters/stable",
-        "verilator/4.022@vatic/stable"
+        "verilator/4.022@vatic/stable",
+        "Papi/5.7.0@vatic/stable",
+        "parallel-hashmap/1.32",
     )
     build_requires = (
         "gtest/1.8.1@bincrafters/stable",
@@ -40,7 +41,8 @@ class ZenConan(ConanFile):
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
-        self.run("cd zen && git checkout v{}".format(self.version))
+        self.run("cd zen && git checkout include-fix")
+        # self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
