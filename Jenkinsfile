@@ -11,7 +11,7 @@ pipeline {
 	stages {
     stage ('Fan out builds') {
       parallel {
-        stage ('gcc9.1 release') {
+        stage ('gcc release') {
           agent {
             kubernetes {
               label 'conan-zen-builder-gcc-release'
@@ -37,7 +37,7 @@ pipeline {
             }
           }
         }
-        stage ('gcc9.1 debug') {
+        stage ('gcc debug') {
           agent {
             kubernetes {
               label 'conan-zen-builder-gcc-debug'
@@ -58,58 +58,6 @@ pipeline {
                 """
                 container('docker') {
                   mybuild("gcc", "Debug")
-                }
-              }
-            }
-          }
-        }
-        stage ('gcc9 release') {
-          agent {
-            kubernetes {
-              label 'conan-zen-builder-default-release'
-              yamlFile 'jenkins_pod_def.yaml'
-            }
-          }
-          stages {
-            stage ('set up credentials') {
-                steps {
-                  container('docker') {
-                    setup_ssh()
-                }
-              }
-            }
-            stage ('build') {
-              steps {
-                sh """
-                """
-                container('docker') {
-                  mybuild("default", "Release")
-                }
-              }
-            }
-          }
-        }
-        stage ('gcc9 debug') {
-          agent {
-            kubernetes {
-              label 'conan-zen-builder-default-debug'
-              yamlFile 'jenkins_pod_def.yaml'
-            }
-          }
-          stages {
-            stage ('set up credentials') {
-                steps {
-                  container('docker') {
-                    setup_ssh()
-                }
-              }
-            }
-            stage ('build') {
-              steps {
-                sh """
-                """
-                container('docker') {
-                  mybuild("default", "Debug")
                 }
               }
             }
@@ -172,27 +120,12 @@ pipeline {
   }
 }
 
-void mybuild(String profile, String build_type) {
-  def cc = "gcc"
-  def cxx = "g++"
-  if (profile == "clang") {
-    cc = "clang"
-    cxx = "clang++"
-  } else {
-    cc = "gcc"
-    cxx = "g++"
-  }
-
-  cc = "/opt/vatic/bin/" + cc
-  cxx = "/opt/vatic/bin/" + cxx
-
+void mybuild(String compiler, String build_type) {
   def branch_name = "${BRANCH_NAME}"
   def build_only = branch_name.startsWith("PR-") ? 1 : 0
 
   sh """
-  export CC=${cc}
-  export CXX=${cxx}
-  ./build_variant.sh ${profile} ${build_type} ${build_only}
+  ./build_variant.sh zen-${compiler} ${build_type} ${build_only}
   """
 }
 

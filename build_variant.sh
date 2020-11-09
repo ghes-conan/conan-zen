@@ -31,8 +31,8 @@ done
 
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
-${zbuild} "rm -rf ~/.conan/data/zen"
-${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
+${zbuild} "rm -rf ~/.conan/data/${name}/${version}/${user}/${channel}"
+${zbuild} "conan config install conan"
 ${zbuild} "conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package} ${options}"
 ${zbuild} "conan search ${package}"
 echo "build_only=${build_only}"
