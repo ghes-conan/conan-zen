@@ -8,36 +8,36 @@ class ZenConan(ConanFile):
     url = "http://github.vaticlabs.net/sandeep/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
-    generators = ("cmake", "cmake_paths")
+    generators = ("cmake", "cmake_find_package", "cmake_paths")
     license = "vatic"
     description = "Fast infrastructure lib of Vatic"
     exports = ["zen_meta.py"]
     requires = (
-        "boost/1.69.0@vatic/stable",
-        "fmt/5.3.0@bincrafters/stable",
-        "jsonformoderncpp/3.6.1@vthiery/stable",
+        "boost/1.77.0",
+        "fmt/8.0.1",
+        "nlohmann_json/3.10.2",
         "OpenSSL/1.1.1@vatic/stable",
         "range-v3/0.4.0@ericniebler/stable",
-        "vaticapis/25.15.0@vatic/testing",
-        "yaml-cpp/0.6.2@bincrafters/stable",
-        "zlib/1.2.11@conan/stable",
-        "google_cloud_cpp/0.21.1@vatic/stable",
+        "yaml-cpp/0.7.0",
+        "zlib/1.2.11",
+        "grpc/1.39.1",
+        "google-cloud-cpp/1.30.1",
         "sole/1.1.0@vatic/stable",
-        "ms-gsl/3.0.0@vatic/testing",
-        "google_benchmark/1.4.1@vatic/testing",
+        "ms-gsl/3.1.0",
+        "benchmark/1.5.5",
         "libpqxx/6.4.5@bincrafters/stable",
         "verilator/4.022@vatic/stable",
         "Papi/5.7.0@vatic/stable",
-        "parallel-hashmap/1.32"
+        "parallel-hashmap/1.33"
     )
     build_requires = (
-        "gtest/1.8.1@bincrafters/stable",
+        "gtest/cci.20210126"
     )
-    options = {"fPIC": [True, False]}
-    default_options = {"fPIC": False}
+    options = {"fPIC": [True, False], "proto": ["3.17.1"]}
+    default_options = {"fPIC": True, "proto": "3.17.1"}
 
     def configure(self):
-        self.options["vaticapis"].proto = "3.9.1"
+        self.options["vaticapis"].proto = self.options.proto
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
@@ -47,14 +47,14 @@ class ZenConan(ConanFile):
     def _configure_cmake(self):
         cmake = CMake(self)
         cmake.definitions["ZEN_CONAN_RELEASE"] = 1
-        if self.options["fPIC"]:
+        if self.options.fPIC:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
         cmake.configure(source_folder="zen")
         return cmake
 
     def requirements(self):
-        self.requires.add("vaticapis/25.15.0@vatic/testing")
+        self.requires.add("vaticapis/26.7.0@vatic/stable")
 
     def build(self):
         cmake = self._configure_cmake()

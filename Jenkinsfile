@@ -11,7 +11,7 @@ pipeline {
 	stages {
     stage ('Fan out builds') {
       parallel {
-        stage ('gcc9.1 release') {
+        stage ('gcc11 release 3.17.1') {
           agent {
             kubernetes {
               label 'conan-zen-builder-gcc-release'
@@ -31,13 +31,13 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("gcc", "Release")
+                  mybuild("gcc11", "Release")
                 }
               }
             }
           }
         }
-        stage ('gcc9.1 debug') {
+        stage ('gcc11 debug 3.17.1') {
           agent {
             kubernetes {
               label 'conan-zen-builder-gcc-debug'
@@ -57,16 +57,16 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("gcc", "Debug")
+                  mybuild("gcc11", "Debug")
                 }
               }
             }
           }
         }
-        stage ('gcc9 release') {
+        stage ('gcc9 release 3.17.1') {
           agent {
             kubernetes {
-              label 'conan-zen-builder-default-release'
+              label 'conan-zen-builder-gcc-release'
               yamlFile 'jenkins_pod_def.yaml'
             }
           }
@@ -83,16 +83,16 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("default", "Release")
+                  mybuild("gcc9", "Release")
                 }
               }
             }
           }
         }
-        stage ('gcc9 debug') {
+        stage ('gcc9 debug 3.17.1') {
           agent {
             kubernetes {
-              label 'conan-zen-builder-default-debug'
+              label 'conan-zen-builder-gcc-debug'
               yamlFile 'jenkins_pod_def.yaml'
             }
           }
@@ -109,13 +109,13 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("default", "Debug")
+                  mybuild("gcc9", "Debug")
                 }
               }
             }
           }
         }
-        stage ('clang release') {
+        stage ('clang release 3.17.1') {
           agent {
             kubernetes {
               label 'conan-zen-builder-clang-release'
@@ -141,7 +141,7 @@ pipeline {
             }
           }
         }
-        stage ('clang debug') {
+        stage ('clang debug 3.17.1') {
           agent {
             kubernetes {
               label 'conan-zen-builder-clang-debug'
@@ -173,25 +173,12 @@ pipeline {
 }
 
 void mybuild(String profile, String build_type) {
-  def cc = "gcc"
-  def cxx = "g++"
-  if (profile == "clang") {
-    cc = "clang"
-    cxx = "clang++"
-  } else {
-    cc = "gcc"
-    cxx = "g++"
-  }
-
-  cc = "/opt/vatic/bin/" + cc
-  cxx = "/opt/vatic/bin/" + cxx
-
   def branch_name = "${BRANCH_NAME}"
   def build_only = branch_name.startsWith("PR-") ? 1 : 0
 
   sh """
-  export CC=${cc}
-  export CXX=${cxx}
+  export PATH=/root/.zbuild:$PATH
+  source /root/.venvs/infra/bin/activate
   ./build_variant.sh ${profile} ${build_type} ${build_only}
   """
 }
