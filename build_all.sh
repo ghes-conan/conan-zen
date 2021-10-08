@@ -18,7 +18,7 @@ package="${name}/${version}@${user}/${channel}"
 echo "Going to build and upload ${package}"
 
 # these are required to build position independent archives in zen
-deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp vaticapis)
+deps=(zen crc32c google_cloud_cpp vaticapis)
 options=""
 for d in ${deps[@]}; do
   options+=" -o "
@@ -28,13 +28,17 @@ done
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
 ${zbuild} "rm -rf ~/.conan/data/zen"
-${zbuild} "conan create . ${user}/${channel} --profile=gcc -s build_type=Release --build missing --build ${package} ${options}" && echo "GCC release done"
-${zbuild} "conan create . ${user}/${channel} --profile=gcc -s build_type=Debug --build missing --build ${package} ${options}" &&  echo "GCC debug done"
-${zbuild} "conan create . ${user}/${channel} --profile=default -s build_type=Release --build missing --build ${package} ${options}" && echo "GCC9 release done"
-${zbuild} "conan create . ${user}/${channel} --profile=default -s build_type=Debug --build missing --build ${package} ${options}" && echo "GCC9 debug done"
-${zbuild} "CC=/opt/vatic/bin/clang CXX=/opt/vatic/bin/clang++ conan create . ${user}/${channel} --profile=clang -s build_type=Debug --build missing --build ${package} ${options}" \
-  && echo "clang release done"
-${zbuild} "CC=/opt/vatic/bin/clang CXX=/opt/vatic/bin/clang++ conan create . ${user}/${channel} --profile=clang  -s build_type=Release --build missing --build ${package} ${options}" \
+
+# proto 3.17.1
+version="3.17.1"
+${zbuild} "enable_gcc9 && conan create . ${user}/${channel} --profile=gcc9 -o proto=${version} -s build_type=Release --build missing --build ${package} ${options}" && echo "GCC release done"
+${zbuild} "enable_gcc9 && conan create . ${user}/${channel} --profile=gcc9 -o proto=${version} -s build_type=Debug --build missing --build ${package} ${options}" &&  echo "GCC debug done"
+${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -o proto=${version} -s build_type=Release --build missing --build ${package} ${options}" && echo "GCC9 release done"
+${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -o proto=${version} -s build_type=Debug --build missing --build ${package} ${options}" && echo "GCC9 debug done"
+${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang -o proto=${version} -s build_type=Debug --build missing --build ${package} ${options}" \
   && echo "clang debug done"
+${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang  -o proto=${version} -s build_type=Release --build missing --build ${package} ${options}" \
+  && echo "clang release done"
+
 ${zbuild} "conan search ${package}"
 ${zbuild} "conan upload -r=conan-vatic --all ${package}"
