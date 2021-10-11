@@ -54,7 +54,7 @@ class ZenConan(ConanFile):
         return cmake
 
     def requirements(self):
-        self.requires.add("vaticapis/26.6.0@vatic/stable")
+        self.requires.add("vaticapis/26.7.0@vatic/stable")
 
     def build(self):
         cmake = self._configure_cmake()
