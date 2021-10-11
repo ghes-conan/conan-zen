@@ -19,8 +19,7 @@ echo "Going to build and upload ${package}"
 
 profile=$1
 build_type=$2
-proto=$3
-build_only=$4
+build_only=$3
 
 # these are required to build position independent archives in zen
 deps=(zen crc32c google_cloud_cpp_common google_cloud_cpp vaticapis)
@@ -29,6 +28,8 @@ for d in ${deps[@]}; do
   options+=" -o "
   options+="${d}:fPIC=True"
 done
+
+proto="3.17.1"
 
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
