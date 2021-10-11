@@ -5,6 +5,9 @@ set -u
 
 image=${ZBUILD_IMAGE:-gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest}
 
+zbuild_dir=$(dirname $(which zbuild))
+. ${zbuild_dir}/scripts/setup.sh
+
 zbuild="zbuild --image ${image}"
 
 name=$(python -c "import zen_meta; print(zen_meta.name)")
