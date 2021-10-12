@@ -31,10 +31,10 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33"
     )
     build_requires = (
-        "gtest/1.10.0"
+        "gtest/cci.20210126"
     )
     options = {"fPIC": [True, False], "proto": ["3.17.1"]}
-    default_options = {"fPIC": False, "proto": "3.17.1"}
+    default_options = {"fPIC": True, "proto": "3.17.1"}
 
     def configure(self):
         self.options["vaticapis"].proto = self.options.proto
@@ -47,7 +47,7 @@ class ZenConan(ConanFile):
     def _configure_cmake(self):
         cmake = CMake(self)
         cmake.definitions["ZEN_CONAN_RELEASE"] = 1
-        if self.options["fPIC"]:
+        if self.options.fPIC:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
         cmake.configure(source_folder="zen")
