@@ -22,10 +22,11 @@ class ZenConan(ConanFile):
         "sole/1.1.0@vatic/stable",
         "ms-gsl/3.1.0",
         "benchmark/1.5.5",
-        "libpqxx/6.4.5@bincrafters/stable",
+        "libpqxx/7.6.0",
         "verilator/4.022@vatic/stable",
         "Papi/5.7.0@vatic/stable",
-        "parallel-hashmap/1.33"
+        "parallel-hashmap/1.33",
+        "zlib/1.2.12"
     )
     build_requires = (
         "gtest/cci.20210126"
