@@ -26,7 +26,8 @@ class ZenConan(ConanFile):
         "verilator/4.022@vatic/stable",
         "Papi/5.7.0@vatic/stable",
         "parallel-hashmap/1.33",
-        "zlib/1.2.12"
+        "zlib/1.2.12",
+        "lz4/1.9.4"
     )
     build_requires = (
         "gtest/cci.20210126"
