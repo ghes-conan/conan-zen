@@ -37,6 +37,7 @@ class ZenConan(ConanFile):
 
     def configure(self):
         self.options["vaticapis"].proto = self.options.proto
+        self.options["boost"].lzma = True
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
