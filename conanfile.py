@@ -30,7 +30,7 @@ class ZenConan(ConanFile):
         "lz4/1.9.4"
     )
     build_requires = (
-        "gtest/cci.20210126"
+        "gtest/cci.20210126",
     )
     options = {"fPIC": [True, False], "proto": ["3.17.1"]}
     default_options = {"fPIC": True, "proto": "3.17.1"}
