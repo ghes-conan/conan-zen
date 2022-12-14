@@ -54,7 +54,7 @@ class ZenConan(ConanFile):
         return cmake
 
     def requirements(self):
-        self.requires.add("vaticapis/26.7.0@vatic/stable")
+        self.build_requires.add("vaticapis/27.1.0@vatic/stable")
 
     def build(self):
         cmake = self._configure_cmake()
@@ -66,7 +66,7 @@ class ZenConan(ConanFile):
 
     # https://github.com/conan-io/conan/issues/3792
     def package_id(self):
-        self.info.requires.remove("vaticapis")
+        self.info.build_requires.remove("vaticapis")
 
     def package_info(self):
         self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream"])
