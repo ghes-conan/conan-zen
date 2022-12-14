@@ -29,9 +29,10 @@ class ZenConan(ConanFile):
         "zlib/1.2.12",
         "lz4/1.9.4"
     )
-    build_requires = [
-        "gtest/cci.20210126"
-    ]
+    build_requires = (
+        "gtest/cci.20210126",
+        "vaticapis/27.1.0@vatic/stable"
+    )
     options = {"fPIC": [True, False], "proto": ["3.17.1"]}
     default_options = {"fPIC": True, "proto": "3.17.1"}
 
@@ -53,9 +54,6 @@ class ZenConan(ConanFile):
         cmake.configure(source_folder="zen")
         return cmake
 
-    def requirements(self):
-        self.build_requires.add("vaticapis/27.1.0@vatic/stable")
-
     def build(self):
         cmake = self._configure_cmake()
         cmake.build(target="mktaccess")
@@ -63,10 +61,6 @@ class ZenConan(ConanFile):
     def package(self):
         cmake = self._configure_cmake()
         cmake.install()
-
-    # https://github.com/conan-io/conan/issues/3792
-    def package_id(self):
-        self.info.build_requires.remove("vaticapis")
 
     def package_info(self):
         self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream"])
