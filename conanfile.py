@@ -26,7 +26,7 @@ class ZenConan(ConanFile):
         "verilator/4.022@vatic/stable",
         "Papi/5.7.0@vatic/stable",
         "parallel-hashmap/1.33",
-        "zlib/1.2.12",
+        "zlib/1.2.13",
         "lz4/1.9.4"
     )
     build_requires = (
@@ -38,7 +38,6 @@ class ZenConan(ConanFile):
 
     def configure(self):
         self.options["vaticapis"].proto = self.options.proto
-        self.options["boost"].lzma = True
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")

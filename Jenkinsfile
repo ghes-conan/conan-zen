@@ -177,8 +177,7 @@ void mybuild(String profile, String build_type) {
   def build_only = branch_name.startsWith("PR-") ? 1 : 0
 
   sh """
-  export PATH=/root/.zbuild:$PATH
-  source /root/.venvs/infra/bin/activate
+  export PATH=/root/.zbuild:/root/.local/bin:$PATH
   ./build_variant.sh ${profile} ${build_type} ${build_only}
   """
 }
