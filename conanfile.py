@@ -26,7 +26,7 @@ class ZenConan(ConanFile):
         "verilator/4.022@vatic/stable",
         "Papi/5.7.0@vatic/stable",
         "parallel-hashmap/1.33",
-        "zlib/1.2.13",
+        "zlib/1.2.12",
         "lz4/1.9.4"
     )
     build_requires = (
@@ -41,7 +41,7 @@ class ZenConan(ConanFile):
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
-        self.run("cd zen && git checkout remove-vaticapis")
+        self.run("cd zen && git checkout v{}".format(self.version))
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
