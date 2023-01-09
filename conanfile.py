@@ -32,6 +32,7 @@ class ZenConan(ConanFile):
     build_requires = (
         "gtest/cci.20210126",
         "vaticapis/27.1.0@vatic/stable"
+        "verax/5.2.3@vatic/stable"
     )
     options = {"fPIC": [True, False], "proto": ["3.17.1"]}
     default_options = {"fPIC": True, "proto": "3.17.1"}
