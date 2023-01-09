@@ -27,7 +27,9 @@ class ZenConan(ConanFile):
         "Papi/5.7.0@vatic/stable",
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
-        "lz4/1.9.4"
+        "lz4/1.9.4",
+        "verax/5.2.3@vatic/stable",
+        "magic_enum/0.6.5"
     )
     build_requires = (
         "gtest/cci.20210126",
@@ -56,13 +58,15 @@ class ZenConan(ConanFile):
     def build(self):
         cmake = self._configure_cmake()
         cmake.build(target="mktaccess")
+        cmake.build(target="histmd")
+        cmake.build(target="histmd-writer")
 
     def package(self):
         cmake = self._configure_cmake()
         cmake.install()
 
     def package_info(self):
-        self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream"])
+        self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream", "histmd"])
 
         # add other libs that we depend on
         self.cpp_info.libs.append("pcap")
