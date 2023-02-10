@@ -5,7 +5,7 @@ import zen_meta
 class ZenConan(ConanFile):
     name = zen_meta.name
     version = zen_meta.version
-    url = "http://github.vaticlabs.net/sandeep/conan-zen"
+    url = "http://github.vaticlabs.net/conan/conan-zen"
     homepage = "http://github.vaticlabs.net/vatic/zen"
     settings = "os", "compiler", "build_type", "arch"
     generators = ("cmake", "cmake_find_package", "cmake_paths")
@@ -27,7 +27,9 @@ class ZenConan(ConanFile):
         "Papi/5.7.0@vatic/stable",
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
-        "lz4/1.9.4"
+        "lz4/1.9.4",
+        "verax/5.2.7@vatic/stable",
+        "magic_enum/0.6.5"
     )
     build_requires = (
         "gtest/cci.20210126",
