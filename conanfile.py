@@ -28,7 +28,7 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
         "lz4/1.9.4",
-        "verax/5.2.7@vatic/stable",
+        "verax/6.0.0@vatic/stable",
         "magic_enum/0.6.5"
     )
     build_requires = (
