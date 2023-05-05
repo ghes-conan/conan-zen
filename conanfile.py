@@ -28,15 +28,15 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
         "lz4/1.9.4",
-        "verax/6.0.0@vatic/stable",
-        "magic_enum/0.6.5"
+        "verax/6.0.1@vatic/stable",
+        "magic_enum/0.6.6"
     )
     build_requires = (
         "gtest/cci.20210126",
         "protobuf/3.17.1"
     )
-    options = {"fPIC": [True, False], "proto": ["3.17.1"]}
-    default_options = {"fPIC": True, "proto": "3.17.1"}
+    options = {"fPIC": [True, False]}
+    default_options = {"fPIC": True}
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")

@@ -24,14 +24,11 @@ profile=$1
 build_type=$2
 build_only=$3
 
-# these are required to build position independent archives in zen
-proto="3.17.1"
-
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
 ${zbuild} "rm -rf ~/.conan/data/zen"
-${zbuild} "enable_${profile} && conan create . ${user}/${channel} --profile=${profile} -o proto=${proto} -s build_type=${build_type} --build missing --build ${package}"
-${zbuild} "enable_${profile} && conan create . ${user}/${channel} --profile=${profile} -o proto=${proto} -s build_type=${build_type} --build missing --build ${package}"
+${zbuild} "enable_${profile} && conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
+${zbuild} "enable_${profile} && conan create . ${user}/${channel} --profile=${profile} -s build_type=${build_type} --build missing --build ${package}"
 ${zbuild} "conan search ${package}"
 echo "build_only=${build_only}"
 ${zbuild} "if [ ${build_only} == 1 ]; then :; else conan upload --force -r=conan-vatic --all ${package}; fi"
