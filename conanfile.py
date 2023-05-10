@@ -28,12 +28,12 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
         "lz4/1.9.4",
-        "verax/6.0.1@vatic/stable",
-        "magic_enum/0.6.6"
     )
     build_requires = (
         "gtest/cci.20210126",
-        "protobuf/3.17.1"
+        "protobuf/3.17.1",
+        "verax/6.0.2@vatic/stable",
+        "magic_enum/0.6.6"
     )
     options = {"fPIC": [True, False]}
     default_options = {"fPIC": True}
