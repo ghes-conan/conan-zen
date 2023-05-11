@@ -28,6 +28,7 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33",
         "zlib/1.2.12",
         "lz4/1.9.4",
+        "date/3.0.1",
     )
     build_requires = (
         "gtest/cci.20210126",
@@ -36,7 +37,7 @@ class ZenConan(ConanFile):
         "magic_enum/0.6.6"
     )
     options = {"fPIC": [True, False]}
-    default_options = {"fPIC": True}
+    default_options = {"fPIC": True, "date:use_system_tz_db": True}
 
     def source(self):
         self.run("GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git")
