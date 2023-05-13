@@ -21,15 +21,8 @@ ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
 ${zbuild} "rm -rf ~/.conan/data/zen"
 
-# proto 3.17.1
-version="3.17.1"
-${zbuild} "enable_gcc9 && conan create . ${user}/${channel} --profile=gcc9 -o proto=${version} -s build_type=Release --build missing --build ${package}" && echo "GCC release done"
-${zbuild} "enable_gcc9 && conan create . ${user}/${channel} --profile=gcc9 -o proto=${version} -s build_type=Debug --build missing --build ${package}" &&  echo "GCC debug done"
-${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -o proto=${version} -s build_type=Release --build missing --build ${package}" && echo "GCC9 release done"
-${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -o proto=${version} -s build_type=Debug --build missing --build ${package}" && echo "GCC9 debug done"
-${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang -o proto=${version} -s build_type=Debug --build missing --build ${package}" \
-  && echo "clang debug done"
-${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang  -o proto=${version} -s build_type=Release --build missing --build ${package}" \
+${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -s build_type=Release --build missing --build ${package}" && echo "GCC11 release done"
+${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang -s build_type=Release --build missing --build ${package}" \
   && echo "clang release done"
 
 ${zbuild} "conan search ${package}"
