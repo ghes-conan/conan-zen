@@ -33,7 +33,7 @@ class ZenConan(ConanFile):
     build_requires = (
         "gtest/cci.20210126",
         "protobuf/3.17.1",
-        "verax/6.0.2@vatic/stable",
+        "verax/6.0.3@vatic/stable",
         "magic_enum/0.6.6"
     )
     options = {"fPIC": [True, False]}
