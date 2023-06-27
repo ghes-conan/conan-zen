@@ -56,6 +56,7 @@ class ZenConan(ConanFile):
         cmake = self._configure_cmake()
         cmake.build(target="mktaccess")
         cmake.build(target="mktdata")
+        cmake.build(target="order_entry")
         cmake.build(target="histmd")
         cmake.build(target="productdb")
 
@@ -64,7 +65,7 @@ class ZenConan(ConanFile):
         cmake.install()
 
     def package_info(self):
-        self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream", "histmd", "mktdata", "productdb"])
+        self.cpp_info.libs.extend(["mktaccess", "zcap", "net", "fdk", "base", "utils", "zstream", "histmd", "mktdata", "productdb", "order_entry"])
 
         # add other libs that we depend on
         self.cpp_info.libs.append("ciul1")
