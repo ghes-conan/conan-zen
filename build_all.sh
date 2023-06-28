@@ -11,7 +11,7 @@ name=$(python -c "import zen_meta; print(zen_meta.name)")
 version=$(python -c "import zen_meta; print(zen_meta.version)")
 
 user="vatic"
-channel="testing"
+channel="stable"
 
 package="${name}/${version}@${user}/${channel}"
 
