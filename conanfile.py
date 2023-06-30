@@ -15,7 +15,7 @@ class ZenConan(ConanFile):
     requires = (
         "boost/1.77.0",
         "fmt/8.0.1",
-        "nlohmann_json/3.10.2",
+        "nlohmann_json/3.11.2",
         "range-v3/0.4.0@ericniebler/stable",
         "yaml-cpp/0.7.0",
         "google-cloud-cpp/1.30.1",
