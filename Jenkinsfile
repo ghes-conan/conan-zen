@@ -31,7 +31,7 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("gcc11", "Release")
+                  mybuild("zen-gcc11", "Release")
                 }
               }
             }
@@ -57,7 +57,7 @@ pipeline {
                 sh """
                 """
                 container('docker') {
-                  mybuild("clang", "Release")
+                  mybuild("zen-clang", "Release")
                 }
               }
             }
