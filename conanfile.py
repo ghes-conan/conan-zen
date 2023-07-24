@@ -36,7 +36,7 @@ class ZenConan(ConanFile):
         "verax/6.0.3@vatic/stable",
         "magic_enum/0.6.6"
     )
-    options = {"fPIC": [True, False] , "zen_conan_profile": ["gcc11", "clang"]}
+    options = {"fPIC": [True, False]}
     default_options = {"fPIC": True, "date:use_system_tz_db": True}
 
     def source(self):
@@ -46,7 +46,7 @@ class ZenConan(ConanFile):
     def _configure_cmake(self):
         cmake = CMake(self)
         cmake.definitions["ZEN_CONAN_RELEASE"] = 1
-        cmake.definitions["ZEN_CONAN_PROFILE"] = self.options.zen_conan_profile
+        cmake.definitions["ZEN_CONAN_PROFILE"] = os.environ["ZEN_CONAN_PROFILE"]
         if self.options.fPIC:
             cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
 
