@@ -67,6 +67,8 @@ class ZenConan(ConanFile):
 
     def build(self):
         cmake = self._configure_cmake()
+        cmake.build(target="risk")
+        cmake.build(target="product_repository")
         cmake.build(target="mktaccess")
         cmake.build(target="mktdata")
         cmake.build(target="order_entry")
@@ -82,6 +84,7 @@ class ZenConan(ConanFile):
         self.cpp_info.libs.extend(
             [
                 "mktaccess",
+                "product_repository",
                 "zcap",
                 "net",
                 "fdk",
