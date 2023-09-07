@@ -93,6 +93,7 @@ class ZenConan(ConanFile):
                 "productdb",
                 "order_entry",
                 "protos",
+                "risk",
             ]
         )
 
