@@ -38,7 +38,7 @@ class ZenConan(ConanFile):
         "verax/7.0.0@vatic/stable",
         "zlib/1.2.13",
         "crc32c/1.1.2",
-        "tsl-robin-map/1.21",
+        "tsl-robin-map/1.2.1",
     )
     build_requires = ("gtest/cci.20210126", "magic_enum/0.6.6")
     options = {"fPIC": [True, False]}
