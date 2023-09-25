@@ -85,6 +85,11 @@ class ZenConan(ConanFile):
         self.cpp_info.libs.extend(
             [
                 "mktaccess",
+                "histmd",
+                "mktdata",
+                "order_entry",
+                "risk",
+                "productdb",
                 "product_repository",
                 "zcap",
                 "net",
@@ -92,12 +97,7 @@ class ZenConan(ConanFile):
                 "base",
                 "utils",
                 "zstream",
-                "histmd",
-                "mktdata",
-                "productdb",
-                "order_entry",
                 "protos",
-                "risk",
             ]
         )
 
