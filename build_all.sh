@@ -11,7 +11,7 @@ name=$(python -c "import zen_meta; print(zen_meta.name)")
 version=$(python -c "import zen_meta; print(zen_meta.version)")
 
 user="vatic"
-channel="testing"
+channel="stable"
 
 package="${name}/${version}@${user}/${channel}"
 
@@ -21,8 +21,8 @@ ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
 ${zbuild} "rm -rf ~/.conan/data/zen"
 
-${zbuild} "enable_gcc11 && conan create . ${user}/${channel} --profile=gcc11 -s build_type=Release --build missing --build ${package}" && echo "GCC11 release done"
-${zbuild} "enable_clang && conan create . ${user}/${channel} --profile=clang -s build_type=Release --build missing --build ${package}" \
+${zbuild} "enable_gcc11 && ZEN_CONAN_PROFILE=gcc11 conan create . ${user}/${channel} --profile=gcc11 -s build_type=Release --build missing --build ${package}" && echo "GCC11 release done"
+${zbuild} "enable_clang && ZEN_CONAN_PROFILE=clang conan create . ${user}/${channel} --profile=clang -s build_type=Release --build missing --build ${package}" \
   && echo "clang release done"
 
 ${zbuild} "conan search ${package}"
