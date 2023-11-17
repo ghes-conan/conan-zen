@@ -1,2 +1,2 @@
 name = "zen"
-version = "0.0020.live_context_new"
+version = "0.0024.live_context_new"
