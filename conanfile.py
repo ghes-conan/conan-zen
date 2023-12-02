@@ -53,7 +53,7 @@ class ZenConan(ConanFile):
         self.run(
             "GIT_LFS_SKIP_SMUDGE=1 git clone git@github.vaticlabs.net:vatic/zen.git"
         )
-        self.run("cd zen && git checkout v{}".format(self.version))
+        self.run("cd zen && git checkout kzhao--tardis-adapter-new")
 
     # https://docs.conan.io/en/latest/howtos/cmake_install.html#reuse-cmake-install
     def _configure_cmake(self):
