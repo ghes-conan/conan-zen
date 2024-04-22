@@ -93,7 +93,6 @@ class ZenConan(ConanFile):
                 "product_repository",
                 "zcap",
                 "net",
-                "fdk",
                 "base",
                 "utils",
                 "zstream",
