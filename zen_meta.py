@@ -1,2 +1,2 @@
 name = "zen"
-version = "0.0.4-dead-code-removal"
+version = "0.0.5-dead-code-removal"
