@@ -35,7 +35,7 @@ class ZenConan(ConanFile):
         # Required override for google-cloud-cpp
         "openssl/3.1.1",
         "libcurl/8.2.0",
-        "verax/7.0.0@vatic/stable",
+        "verax/7.1.4@vatic/stable",
         "zlib/1.2.13",
         "crc32c/1.1.2",
         "tsl-robin-map/1.2.1",
