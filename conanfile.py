@@ -39,6 +39,7 @@ class ZenConan(ConanFile):
         "zlib/1.2.13",
         "crc32c/1.1.2",
         "tsl-robin-map/1.2.1",
+        "zstd/1.5.6"
     )
     build_requires = ("gtest/cci.20210126", "magic_enum/0.6.6")
     options = {"fPIC": [True, False]}
@@ -47,6 +48,7 @@ class ZenConan(ConanFile):
         "date:use_system_tz_db": True,
         # Maintainers of prebuilt libcurl are building on Ubuntu which embeds a bad ca-bundle path
         "libcurl:with_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+        "boost:zstd": True
     }
 
     def source(self):
