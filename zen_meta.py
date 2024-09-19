@@ -1,2 +1,2 @@
 name = "zen"
-version = "0.192.0-reenable-asio-threading"
+version = "0.193.0"
