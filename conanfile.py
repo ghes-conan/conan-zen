@@ -32,14 +32,16 @@ class ZenConan(ConanFile):
         "parallel-hashmap/1.33",
         "lz4/1.9.4",
         "date/3.0.1",
+        "clickhouse-cpp/2.5.1",
         # Required override for google-cloud-cpp
+        "abseil/20220623.0",
         "openssl/3.1.1",
         "libcurl/8.2.0",
         "verax/7.1.4@vatic/stable",
         "zlib/1.2.13",
         "crc32c/1.1.2",
         "tsl-robin-map/1.2.1",
-        "zstd/1.5.6"
+        "zstd/1.5.6",
     )
     build_requires = ("gtest/cci.20210126", "magic_enum/0.6.6")
     options = {"fPIC": [True, False]}
@@ -48,7 +50,7 @@ class ZenConan(ConanFile):
         "date:use_system_tz_db": True,
         # Maintainers of prebuilt libcurl are building on Ubuntu which embeds a bad ca-bundle path
         "libcurl:with_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
-        "boost:zstd": True
+        "boost:zstd": True,
     }
 
     def source(self):
