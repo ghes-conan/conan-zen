@@ -33,6 +33,7 @@ class ZenConan(ConanFile):
         "lz4/1.9.4",
         "date/3.0.1",
         "clickhouse-cpp/2.5.1",
+        "libaio/0.3.113",
         # Required override for google-cloud-cpp
         "abseil/20220623.0",
         "openssl/3.1.1",
