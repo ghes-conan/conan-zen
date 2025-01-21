@@ -81,6 +81,7 @@ class ZenConan(ConanFile):
         cmake.build(target="histmd")
         cmake.build(target="productdb")
         cmake.build(target="protos")
+        cmake.build(target="simulation")
 
     def package(self):
         cmake = self._configure_cmake()
@@ -102,6 +103,7 @@ class ZenConan(ConanFile):
                 "utils",
                 "zstream",
                 "protos",
+                "simulation",
             ]
         )
 
