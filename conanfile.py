@@ -36,7 +36,7 @@ class ZenConan(ConanFile):
         "libaio/0.3.113",
         # Required override for google-cloud-cpp
         "abseil/20220623.0",
-        "openssl/3.1.1",
+        "openssl/3.1.2",
         "libcurl/8.2.0",
         "verax/7.1.4@vatic/stable",
         "zlib/1.2.13",
