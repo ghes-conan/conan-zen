@@ -37,32 +37,6 @@ pipeline {
             }
           }
         }
-        stage ('gcc11 debug 3.17.1') {
-          agent {
-            kubernetes {
-              label 'conan-zen-builder-gcc-debug'
-              yamlFile 'jenkins_pod_def.yaml'
-            }
-          }
-          stages {
-            stage ('set up credentials') {
-                steps {
-                  container('docker') {
-                    setup_ssh()
-                }
-              }
-            }
-            stage ('build') {
-              steps {
-                sh """
-                """
-                container('docker') {
-                  mybuild("gcc11", "Debug")
-                }
-              }
-            }
-          }
-        }
         stage ('clang release 3.17.1') {
           agent {
             kubernetes {
