@@ -102,6 +102,7 @@ class ZenConan(ConanFile):
                 "utils",
                 "zstream",
                 "protos",
+                "fees"
             ]
         )
 
