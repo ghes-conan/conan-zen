@@ -89,8 +89,14 @@ class ZenConan(ConanFile):
         cmake.install()
 
     def package_info(self):
+        # [Note]
+        # The ordering of these libraries matter.
+        # If library A depends on library B, A must appear before B in this list.
+        # This is due to how the static linker operates, it will resolve symbols
+        # from the first package to the last.
         self.cpp_info.libs.extend(
             [
+                "simulation",
                 "mktaccess",
                 "histmd",
                 "mktdata",
